@@ -1,3 +1,5 @@
+import { KALSEL_MAP_POINTS } from './kalselData';
+
 export interface MapPoint {
   id: string;
   name: string;
@@ -393,6 +395,7 @@ export const MAP_POINTS: MapPoint[] = [
     isRiverStop: false,
     recommendedStayDuration: '10 Menit',
   },
+  ...KALSEL_MAP_POINTS,
 ];
 
 /**

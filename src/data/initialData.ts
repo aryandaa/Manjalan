@@ -1,4 +1,5 @@
 import { Destination, Umkm } from '@/types';
+import { KALSEL_DESTINATIONS } from './kalselData';
 
 export const INITIAL_DESTINATIONS: Destination[] = [
   {
@@ -721,7 +722,8 @@ export const INITIAL_DESTINATIONS: Destination[] = [
       hasMerchantDirectory: true,
       hasEmergencyProtocols: true
     }
-  }
+  },
+  ...KALSEL_DESTINATIONS
 ];
 
 export const INITIAL_UMKM: Umkm[] = [

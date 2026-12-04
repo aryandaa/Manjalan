@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Evaluasi Ide MANJALAN – Kritis & Roadmap</title>
+<style>
+  @page { size: A4; margin: 22mm 18mm 22mm 18mm; }
+  body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color:#1a1a1a; line-height:1.68; font-size:11pt; margin:0; padding:0; }
+  .header-box { border-bottom:2px solid #1e3a8a; padding-bottom:14px; margin-bottom:18px; }
+  .doc-title { font-size:17pt; font-weight:bold; color:#1e3a8a; margin:0 0 6px 0; line-height:1.3; }
+  .doc-subtitle { font-size:11pt; color:#4b5563; margin:0 0 8px 0; }
+  .meta-info { font-size:9.5pt; color:#6b7280; margin:0; }
+  h2 { font-size:13pt; color:#1e3a8a; border-bottom:1px solid #e5e7eb; padding-bottom:5px; margin-top:22px; margin-bottom:12px; page-break-after:avoid; }
+  h3 { font-size:11.5pt; color:#1d4ed8; margin-top:18px; margin-bottom:8px; page-break-after:avoid; }
+  p { margin:0 0 10px 0; text-align:justify; }
+  .page-break { page-break-before:always; }
+</style>
+</head>
+<body>
+<div class="header-box">
+  <div class="doc-title">Evaluasi Ide MANJALAN – Kritis & Roadmap</div>
+  <div class="doc-subtitle">Audit objektif atas gagasan, nilai institusional, dan rekomendasi strategis</div>
+  <div class="meta-info">Disusun berdasarkan analisis kompetitif Tambun Bungai Ideathon 2026 (Bank Indonesia Kalteng)</div>
+</div>
+
+<h2>1. Visi, Nilai Utama, dan Kesesuaian Kompetisi</h2>
+<p>Visi MANJALAN adalah menjadi satu‑pintu digital yang memungkinkan wisatawan merencanakan, menyiapkan, dan mengeksekusi perjalanan ekowisata di Kalimantan Tengah, bahkan di wilayah tanpa sinyal internet. Nilai utama yang ditawarkan meliputi kesiapan offline, pelestarian budaya/alam, pemberdayaan UMKM lokal, serta integrasi data geografis dan logistik.</p>
+<p>Namun kompetisi Tambun Bungai Ideathon menilai tiga pilar institusional Bank Indonesia: Elektronifikasi Transaksi Pemerintah Daerah (ETPD), perluasan QRIS, dan peningkatan Pendapatan Asli Daerah (PAD). Ide MANJALAN belum secara eksplisit menjawab ketiga pilar tersebut.</p>
+
+<h2>2. Kekuatan Ide</h2>
+<ul>
+<li><b>Offline‑First Architecture</b>: Penyimpanan data di IndexedDB memungkinkan akses tanpa jaringan, sebuah keharusan di kawasan pedalaman.</li>
+<li><b>Pemberdayaan UMKM</b>: Direktori terverifikasi memberi eksposur pada pelaku lokal (kelotok, kuliner, kerajinan).</li>
+<li><b>Interoperabilitas Multi‑Platform</b>: Dapat dijalankan sebagai web app di desktop, ponsel, atau melalui “App Shell” Next.js, menjamin kemudahan distribusi.</li>
+<li><b>Fokus pada Keamanan & Darurat</b>: Fitur “Emergency SOS” + data frekuensi radio VHF menambah nilai keamanan bagi wisatawan.</li>
+</ul>
+
+<h2>3. Kelemahan Ide</h2>
+<table style="width:100%; border-collapse:collapse;" border="1">
+<tr><th style="padding:4px;">Aspek</th><th style="padding:4px;">Masalah</th><th style="padding:4px;">Implikasi</th></tr>
+<tr><td style="padding:4px;">Model Bisnis & Monetisasi</td><td style="padding:4px;">Aplikasi hanya katalog, tidak ada aliran dana (GMV) atau model komisi.</td><td style="padding:4px;">Tidak ada arus kas yang dapat dipertanggungjawabkan ke investor atau pemerintah.</td></tr>
+<tr><td style="padding:4px;">Strategi Pembayaran</td><td style="padding:4px;">Menyarankan membawa uang tunai karena blank‑spot jaringan.</td><td style="padding:4px;">Bertentangan dengan agenda “Cashless Society” Bank Indonesia.</td></tr>
+<tr><td style="padding:4px;">Skala Data</td><td style="padding:4px;">Hanya ≈10 destinasi manual.</td><td style="padding:4px;">Persepsi rendah‑impact dibanding lawan yang memanfaatkan 1.600+ POI.</td></tr>
+<tr><td style="padding:4px;">Pengalaman Visual / Komunikasi</td><td style="padding:4px;">Video demo hanya screen‑record UI, tanpa narasi manusia atau sinematografi.</td><td style="padding:4px;">Menurunkan engagement awal pada juri dan publik.</td></tr>
+<tr><td style="padding:4px;">Keterlibatan Pemerintah Daerah</td><td style="padding:4px;">Tidak ada integrasi dengan sistem perencanaan, retribusi otomatis, atau dashboard kebijakan.</td><td style="padding:4px;">Kesempatan menjadi “solution‑as‑a‑service” bagi pemerintah terlewat.</td></tr>
+</table>
+
+<h2>4. Analisis Pasar & Feasibility</h2>
+<p><b>Target pasar</b>: Wisatawan domestik & internasional yang mengunjungi Taman Nasional (Tanjung Puting, Sebangau) serta komunitas lokal (desa‑desa pinggir sungai).<br>
+<b>Volume potensial</b>: ≈30.000 wisatawan tahunan (data Kementerian Pariwisata Kalteng). Potensi transaksi digital ≈ Rp 150‑300 juta per tahun jika QRIS diadopsi.<br>
+<b>Kompetisi</b>: Platform travel umum (Traveloka, Tiket.com) tidak menyediakan offline‑ready; solusi niche masih terbatas, memberi ruang bagi MANJALAN bila model transaksi dioptimalkan.<br>
+<b>Risiko</b>: Ketergantungan pada sinyal internet untuk pembayaran, risiko keamanan data offline, kurangnya dukungan resmi pemerintah.</p>
+
+<h2>5. Rekomendasi Transformasi Ide (Roadmap)</h2>
+<h3>5.1. Digital‑First Transaction Layer</h3>
+<ul>
+<li>Hapus rekomendasi uang tunai. Terapkan <b>pre‑pay QRIS</b> di pelabuhan/pos pemerintahan. Setelah pembayaran, sistem menerbitkan <b>offline token (QR terenkripsi)</b> yang dapat divalidasi luring oleh nahkoda/jagawana tanpa sinyal.</li>
+<li>Gunakan lightweight smart‑contract atau signature kriptografi untuk validasi offline.</li>
+</ul>
+<h3>5.2. Revenue‑Sharing & Monetisasi</h3>
+<ul>
+<li>Komisi 2‑3 % pada setiap transaksi (booking kelotok, guide, akomodasi) otomatis tercatat di dashboard.</li>
+<li>Subscription tier untuk UMKM premium (fitur promosi, analytics penjualan).</li>
+</ul>
+<h3>5.3. Data‑Scale Expansion</h3>
+<ul>
+<li>Integrasi OpenStreetMap + Overture untuk meng‑crawl semua POI wisata (≥ 3 000 destinasi).</li>
+<li>Fitur crowdsourced “Add Spot” dengan verifikasi admin.</li>
+</ul>
+<h3>5.4. Dashboard Pemerintah & PAD</h3>
+<ul>
+<li>API yang menyalurkan retribusi digital langsung ke rekening DAK/PD Kalteng, dengan laporan real‑time.</li>
+<li>Modul KPI Dashboard (jumlah transaksi, PAD, inklusi keuangan) untuk Bupati/Dinas Pariwisata.</li>
+</ul>
+<h3>5.5. Sinematografi & Storytelling</h3>
+<ul>
+<li>Produksi video 30 detik dengan drone footage sungai, narasi presenter lokal, overlay animasi rute QR‑token.</li>
+<li>Sound‑design alam (burung, aliran sungai) pada tiga detik pertama untuk meningkatkan retensi.</li>
+</ul>
+<h3>5.6. Strategi Go‑to‑Market</h3>
+<ul>
+<li>Kemitraan: Kementerian Pariwisata, Dinas Perhubungan, Bank Kalteng, serta Bumdes di tiap desa.</li>
+<li>Program edukasi: workshop QRIS untuk UMKM, pelatihan penggunaan aplikasi bagi guide.</li>
+<li>Distribusi: bundling aplikasi dalam paket tur reguler operator travel lokal.</li>
+</ul>
+
+<h2>6. Kesimpulan</h2>
+<p>Ide MANJALAN memiliki fondasi kuat dalam offline readiness dan pemberdayaan UMKM, kebutuhan unik Kalimantan Tengah. Namun, tanpa lapisan transaksi digital yang terintegrasi dengan mandat Bank Indonesia, ide ini kurang relevan dalam kompetisi yang menilai ETPD, QRIS, dan PAD. Transformasi menjadi “MANJALAN 2.0” dengan payment‑first, data‑scale, dan dashboard pemerintah akan menutup gap utama, meningkatkan peluang kemenangan kompetisi, serta menjamin keberlanjutan bisnis jangka panjang.</p>
+
+</body>
+</html>
