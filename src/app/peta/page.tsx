@@ -14,7 +14,7 @@ const MapComponent = dynamic(() => import('@/components/MapComponent'), {
         <span className="material-symbols-outlined text-[28px]">explore</span>
       </div>
       <span className="text-sm font-bold text-on-surface">Memuat Peta Ekspedisi...</span>
-      <span className="text-xs text-on-surface-variant">Menyiapkan rute sungai & titik koordinat offline</span>
+      <span className="text-xs text-on-surface-variant">Menyiapkan rute &amp; titik koordinat wisata Kalteng &amp; Kalsel</span>
     </div>
   ),
 });
