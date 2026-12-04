@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState, useMemo, useCallback } from 'react';
 import confetti from 'canvas-confetti';
 import { MAP_POINTS, MapPoint, calculateDistanceKm, estimateKelotokTime } from '@/data/mapData';
-import { saveOfflineMapTrip, getOfflineMapTrip, saveOfflineMapPoints, getOfflineMapPoints } from '@/lib/indexeddb';
+import { saveOfflineMapTrip, getOfflineMapTrip, saveOfflineMapPoints } from '@/lib/indexeddb';
 
 // Kumai Gateway coordinates (Default Basecamp)
 const KUMAI_BASECAMP = {
@@ -60,14 +60,9 @@ export default function MapComponent() {
         setIsSavedOffline(true);
       }
 
-      // Sync offline points with latest MAP_POINTS if updated
-      const cachedPoints = await getOfflineMapPoints();
-      if (cachedPoints && cachedPoints.length === MAP_POINTS.length) {
-        setPoints(cachedPoints);
-      } else {
-        await saveOfflineMapPoints(MAP_POINTS);
-        setPoints(MAP_POINTS);
-      }
+      // Always use latest bundled MAP_POINTS and keep offline cache synced
+      setPoints(MAP_POINTS);
+      saveOfflineMapPoints(MAP_POINTS).catch(() => {});
 
       if (!isMounted || !mapContainerRef.current) return;
 
