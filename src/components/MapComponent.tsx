@@ -60,20 +60,21 @@ export default function MapComponent() {
         setIsSavedOffline(true);
       }
 
-      // Check offline points
+      // Sync offline points with latest MAP_POINTS if updated
       const cachedPoints = await getOfflineMapPoints();
-      if (cachedPoints && cachedPoints.length > 0) {
+      if (cachedPoints && cachedPoints.length === MAP_POINTS.length) {
         setPoints(cachedPoints);
       } else {
         await saveOfflineMapPoints(MAP_POINTS);
+        setPoints(MAP_POINTS);
       }
 
       if (!isMounted || !mapContainerRef.current) return;
 
-      // Create Leaflet instance
+      // Create Leaflet instance centered across Kalimantan Tengah & Selatan
       const map = L.map(mapContainerRef.current, {
-        center: [-2.82, 111.85],
-        zoom: 11,
+        center: [-2.85, 113.8],
+        zoom: 7,
         zoomControl: false,
         attributionControl: false,
       });
@@ -84,7 +85,7 @@ export default function MapComponent() {
       // Add OpenStreetMap raster tiles with graceful fallback
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 18,
-        minZoom: 8,
+        minZoom: 5,
       }).addTo(map);
 
       // Layer groups for markers & route lines
@@ -377,7 +378,28 @@ export default function MapComponent() {
         </div>
 
         {/* Action Buttons Row */}
-        <div className="flex items-center gap-2 self-start pointer-events-auto">
+        <div className="flex items-center gap-2 self-start flex-wrap pointer-events-auto">
+          {/* Quick Region Jump */}
+          <div className="flex items-center gap-1 p-1 rounded-2xl bg-surface-container-lowest/95 backdrop-blur-md shadow-md border border-outline-variant/30">
+            {[
+              { id: 'all', label: 'Semua', center: [-2.85, 113.8] as [number, number], zoom: 7 },
+              { id: 'kalsel', label: 'Kalsel', center: [-3.12, 115.25] as [number, number], zoom: 8 },
+              { id: 'kalteng', label: 'Kalteng', center: [-2.35, 113.0] as [number, number], zoom: 7 },
+            ].map((reg) => (
+              <button
+                key={reg.id}
+                onClick={() => {
+                  if (mapInstanceRef.current) {
+                    mapInstanceRef.current.flyTo(reg.center, reg.zoom, { duration: 0.8 });
+                  }
+                }}
+                className="px-2.5 py-1 rounded-xl text-xs font-bold text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors"
+              >
+                {reg.label}
+              </button>
+            ))}
+          </div>
+
           {/* Live GPS Button */}
           <button
             onClick={handleToggleGps}
